@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Phillip Altidor</title>
   <link rel="stylesheet" href="style.css">
+  <script src="menu.js"></script>
 </head>
 <body>
 
   <header>
-    <a class="site-name" href="index.html">Phillip Altidor</a>
-    <nav>
+    <a class="site-name" href="index.html" aria-current="page">Phillip Altidor</a>
+    <button type="button" class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="30" height="24" viewBox="0 0 30 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h30M0 12h30M0 23h30"/></svg>
+    </button>
+    <nav id="menu">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -29,11 +32,11 @@
       <div class="intro-text">
         <p class="greeting">Hello, I'm</p>
         <h1>Phillip Altidor</h1>
-        <p class="headline">I build AI and database applications, and I know how to work with the customers who use them.</p>
+        <p class="headline">Full-Stack &amp; AI Developer</p>
 
         <div class="buttons">
-          <a class="button button-solid" href="projects.html">View projects</a>
           <a class="button" href="Phillip_Altidor_Website_Resume.pdf">Resume</a>
+          <a class="button button-solid" href="projects.html">View projects</a>
         </div>
 
         <div class="icons">

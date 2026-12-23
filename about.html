@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Phillip Altidor</title>
   <link rel="stylesheet" href="style.css">
+  <script src="menu.js"></script>
 </head>
 <body>
 
   <header>
     <a class="site-name" href="index.html">Phillip Altidor</a>
-    <nav>
+    <button type="button" class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="30" height="24" viewBox="0 0 30 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h30M0 12h30M0 23h30"/></svg>
+    </button>
+    <nav id="menu">
       <ul>
-        <li><a href="index.html">Home</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -22,30 +25,33 @@
   </header>
 
   <main>
-    <div class="about-group">
-      <div class="photo about-circle" aria-hidden="true">PA</div>
+    <div class="about-page">
+      <div class="about-group">
+        <div class="photo" aria-hidden="true">PA</div>
 
-      <div class="about-text">
-        <h1 class="about-heading">I build software, and I know how to talk to the people who use it.</h1>
-        <p class="about-story">Forward deployed engineers find the real problem, build the fix and explain it to the customer. I've done all three. I spent nearly three years tracing billing problems to their source and explaining them to customers. Then I led development of my Northbridge project, a university system with four portals, from database design to AWS deployment.</p>
+        <div class="about-text">
+          <div class="about-title">
+            <p class="about-intro">Get to know me</p>
+            <h1>About Me</h1>
+          </div>
 
-        <div class="about-boxes">
-          <div class="about-box">
-            <h2>What I've built</h2>
-            <p>Northbridge: 77 use cases, 100 database tables, 20+ registration rules, live on AWS.</p>
-            <p>MovieMax: an AI search app that finds movies from a plain English description.</p>
+          <div class="about-boxes">
+            <div class="about-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+              <h2>Experience</h2>
+              <p>2+ years</p>
+              <p>Software and AI agent development</p>
+            </div>
+            <div class="about-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5L2 10l10 5 10-5zM6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 10v6"/></svg>
+              <h2>Education</h2>
+              <p>B.S., Management Information Systems</p>
+              <p>SUNY Old Westbury</p>
+            </div>
           </div>
-          <div class="about-box">
-            <h2>Working with customers</h2>
-            <p>Credit Specialist at Petro Home Services. Managed account information for 150+ customers a day and was the link between customers and internal teams.</p>
-          </div>
-          <div class="about-box">
-            <h2>Education</h2>
-            <p>B.S. in Management Information Systems, SUNY Old Westbury. Degree requirements completed. 3.6 GPA, Dean's List.</p>
-          </div>
+
+          <p class="about-story">I build full-stack and AI software that solves real problems. I led development of Northbridge, a university system with four portals, from database design to AWS. Before that, I analyzed billing accounts to find what went wrong and explained it to customers.</p>
         </div>
-
-        <a class="about-last-line" href="contact.html">Looking for forward deployed, AI automation or solutions engineering work.</a>
       </div>
     </div>
   </main>

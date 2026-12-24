@@ -6,6 +6,7 @@
   <title>Projects | Phillip Altidor</title>
   <link rel="stylesheet" href="style.css">
   <script src="menu.js"></script>
+  <script src="video.js"></script>
 </head>
 <body>
 
@@ -17,6 +18,7 @@
     <nav id="menu">
       <ul>
         <li><a href="about.html">About</a></li>
+        <li><a href="experience.html">Experience</a></li>
         <li><a href="projects.html" aria-current="page">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="Phillip_Altidor_Website_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume</a></li>
@@ -33,36 +35,14 @@
 
       <div class="project-boxes">
         <div class="about-box project-box">
-          <svg class="project-picture picture-teal" viewBox="0 0 360 240" role="img" aria-label="Diagram: spec writer, builder and tester in order, then code, security and design reviewers at the same time, then publisher.">
-            <path d="M114 41H128M232 41H246M298 70V100M62 100V85H298M180 85V100M62 158V173H298V158M180 158V188" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-            <g fill="#FFFFFF">
-              <rect x="10" y="12" width="104" height="58" rx="12"/>
-              <rect x="128" y="12" width="104" height="58" rx="12"/>
-              <rect x="246" y="12" width="104" height="58" rx="12"/>
-              <rect x="10" y="100" width="104" height="58" rx="12"/>
-              <rect x="128" y="100" width="104" height="58" rx="12"/>
-              <rect x="246" y="100" width="104" height="58" rx="12"/>
-              <rect x="120" y="188" width="120" height="40" rx="12"/>
-            </g>
-            <g fill="#0F4F55" font-size="19" font-weight="600" text-anchor="middle">
-              <text x="62" y="37">Spec</text>
-              <text x="62" y="59">writer</text>
-              <text x="180" y="48">Builder</text>
-              <text x="298" y="48">Tester</text>
-              <text x="62" y="125">Code</text>
-              <text x="62" y="147">reviewer</text>
-              <text x="180" y="125">Security</text>
-              <text x="180" y="147">reviewer</text>
-              <text x="298" y="125">Design</text>
-              <text x="298" y="147">reviewer</text>
-              <text x="180" y="215">Publisher</text>
-            </g>
-          </svg>
-          <h2>AI agent team</h2>
+          <div class="project-picture project-video picture-dark" data-video="images/ai-agent-team-v5.mp4" data-moving-picture="images/ai-agent-team-v5.webp">
+            <img src="images/ai-agent-team-v5.png" width="1200" height="800" alt="How the Agentic Coding Team works: the spec writer hands a job to the builder, then the tester. A failed test goes back to the builder. Then three reviewers check the work at the same time, and the publisher puts the website online.">
+          </div>
+          <h2>Agentic Coding Team</h2>
           <p>Seven AI agents that built this website</p>
           <div class="buttons project-buttons">
-            <a class="button" href="ai-agent-team.html" aria-label="Case study: AI agent team">Case study</a>
-            <a class="button github-button" href="https://github.com/phillipAltidor/phillipAltidor.github.io" target="_blank" rel="noopener" aria-label="AI agent team on GitHub">
+            <a class="button" href="ai-agent-team.html" aria-label="Case study: Agentic Coding Team">Case study</a>
+            <a class="button github-button" href="https://github.com/phillipAltidor/phillipAltidor.github.io" target="_blank" rel="noopener" aria-label="Agentic Coding Team on GitHub">
               <!-- The logo is drawn once here. The other two buttons reuse it by its id. -->
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="github-logo" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
               GitHub
@@ -71,27 +51,14 @@
         </div>
 
         <div class="about-box project-box">
-          <!-- An illustration, not a screenshot. To use a real screenshot, replace this svg with:
-               <img class="project-picture" src="FILE.png" width="1800" height="1200" alt="What it shows">
-               Use a 3:2 picture, and put its real size in width and height. -->
-          <svg class="project-picture picture-red" viewBox="0 0 360 240" role="img" aria-label="Illustration: a film strip, the name MovieMax and a search bar that says: a movie about...">
-            <!-- Film strip: a dark band, two rows of holes and the blank frames.
-                 The holes and frames are dashed lines. -->
-            <path d="M0 60H360" stroke="#4E0C17" stroke-width="84"/>
-            <path d="M-5 28H365M-5 92H365" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="10 10"/>
-            <path d="M-40 60H400" stroke="#F3D9DC" stroke-width="44" stroke-dasharray="80 10"/>
-            <text x="180" y="156" fill="#FFFFFF" font-size="44" font-weight="700" text-anchor="middle">MovieMax</text>
-            <!-- Search bar -->
-            <rect x="60" y="180" width="240" height="40" rx="20" fill="#FFFFFF"/>
-            <path d="M91 203L96 208" stroke="#7A1626" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="86" cy="198" r="6.5" fill="none" stroke="#7A1626" stroke-width="2.5"/>
-            <text x="106" y="206" fill="#7A1626" font-size="19" font-weight="500">a movie about...</text>
-          </svg>
-          <h2>MovieMax</h2>
+          <div class="project-picture project-video picture-red" data-video="images/moviemax.mp4" data-moving-picture="images/moviemax.webp">
+            <img src="images/moviemax.png" width="1200" height="800" alt="Illustration: a search bar that says: a funny movie about space. Below it are three made-up movie posters: Moon Cow, a cow in a space helmet jumping over the moon; Planet Donut, a donut with a ring like Saturn's; and Oops, Mars, a rocket stuck nose-down in Mars.">
+          </div>
+          <h2>MovieMax: Semantic Search Engine</h2>
           <p>AI movie search in plain English</p>
           <div class="buttons project-buttons">
-            <a class="button" href="moviemax.html" aria-label="Case study: MovieMax">Case study</a>
-            <a class="button github-button" href="https://github.com/phillipAltidor/moviemax-semantic-search" target="_blank" rel="noopener" aria-label="MovieMax on GitHub">
+            <a class="button" href="moviemax.html" aria-label="Case study: MovieMax: Semantic Search Engine">Case study</a>
+            <a class="button github-button" href="https://github.com/phillipAltidor/moviemax-semantic-search" target="_blank" rel="noopener" aria-label="MovieMax: Semantic Search Engine on GitHub">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#github-logo"/></svg>
               GitHub
             </a>
@@ -99,12 +66,14 @@
         </div>
 
         <div class="about-box project-box">
-          <img class="project-picture" src="northbridge-gold-card.png" width="1524" height="1016" alt="Student portal, shown with fictional data.">
-          <h2>Northbridge</h2>
-          <p>University system with four portals</p>
+          <div class="project-picture project-video picture-brown" data-video="images/northbridge.mp4" data-moving-picture="images/northbridge.webp">
+            <img src="images/northbridge.png" width="1200" height="800" alt="Illustration: a golden campus with a clock tower and a domed building. Three signs, Prereqs, Seats and Time, each have a check mark. Below is a class schedule, Monday to Friday, with Art highlighted on Thursday.">
+          </div>
+          <h2>Northbridge: <span class="one-line">Full-Stack</span> University System</h2>
+          <p>Four portals and <span class="one-line">20+ registration rules</span></p>
           <div class="buttons project-buttons">
-            <a class="button" href="northbridge.html" aria-label="Case study: Northbridge">Case study</a>
-            <a class="button github-button" href="https://github.com/phillipAltidor/northbridge-university-management-system" target="_blank" rel="noopener" aria-label="Northbridge on GitHub">
+            <a class="button" href="northbridge.html" aria-label="Case study: Northbridge: Full-Stack University System">Case study</a>
+            <a class="button github-button" href="https://github.com/phillipAltidor/northbridge-university-management-system" target="_blank" rel="noopener" aria-label="Northbridge: Full-Stack University System on GitHub">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#github-logo"/></svg>
               GitHub
             </a>

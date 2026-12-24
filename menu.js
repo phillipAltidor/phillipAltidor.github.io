@@ -8,6 +8,22 @@ document.addEventListener("DOMContentLoaded", function () {
   const button = document.querySelector(".menu-button");
   const menu = document.querySelector("#menu");
 
+  // Adds the water that fills a link's bubble: four spans, one inside the other.
+  // The last one holds a white copy of the word, which shows where the water covers
+  // the dark one. aria-hidden stops screen readers from saying the word twice.
+  menu.querySelectorAll("a").forEach(function (link) {
+    const word = link.textContent;
+    let parent = link;
+    ["water-up", "water-wave", "water-still-x", "water-still-y"].forEach(function (name) {
+      const span = document.createElement("span");
+      span.className = name;
+      parent.append(span);
+      parent = span;
+    });
+    parent.textContent = word;
+    link.querySelector(".water-up").setAttribute("aria-hidden", "true");
+  });
+
   // aria-expanded is the only record of open or closed. style.css reads it too.
   function isOpen() {
     return button.getAttribute("aria-expanded") === "true";

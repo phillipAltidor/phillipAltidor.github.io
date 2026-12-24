@@ -1,11 +1,13 @@
 // Plays a silent, endless video over a still picture, on each project card and in
-// the profile circle on Home. In the comments below, "card" also means that circle.
+// the round pictures on Home and About. In the comments below, "card" also means those.
 // Some browsers block videos from starting, such as an iPhone in Low Power Mode.
-// Then a moving picture (an animated WebP) plays instead.
+// Then a moving picture (an animated WebP) plays instead. Windows up to 600px wide,
+// such as phones, get a smaller file of it.
 // Without JavaScript, or with reduced motion on, only the still picture shows.
 //
 // Loading: a video loads only once its card is on the screen or within 200px of it.
 // When the card goes farther away, the video pauses. It plays on when the card returns.
+// The second copy (see below) loads only once the first is playing, so the first starts sooner.
 //
 // Repeating: browsers can freeze for a moment when a video jumps back to its start.
 // To hide that, two copies take turns. The last part of the video repeats its start,
@@ -13,14 +15,15 @@
 //
 // Safeguard: the current copy stays on screen until the next copy is really showing
 // new frames and matches it. If the next copy is late, the current one holds its last
-// frame. After two seconds of that, it plays on by itself.
+// frame. After two seconds of that, it plays on by itself. If the next copy hasn't
+// loaded yet, the current one plays on at once.
 //
-// To use it on another card, copy the video and its two pictures into images/.
+// To use it on another card, copy the video and its three pictures into images/.
 // In style.css, add a class for the card's background, in a color that matches the
 // edges of the video. Then replace the card's picture with this, using the new
 // class, file names and alt text:
-//   <div class="project-picture project-video picture-COLOR" data-video="images/FILE.mp4" data-moving-picture="images/FILE.webp">
-//     <img src="images/FILE.png" width="1200" height="800" alt="What it shows">
+//   <div class="project-picture project-video picture-COLOR" data-video="images/FILE.mp4" data-moving-picture="images/FILE.webp" data-moving-picture-small="images/FILE-small.webp">
+//     <img src="images/FILE-still.webp" width="1200" height="800" alt="What it shows">
 //   </div>
 // The still picture must match the video's first frame, so the switch can't be seen.
 // The video's last 0.8 seconds must repeat its first 0.8 seconds.
@@ -42,14 +45,14 @@ function limitDelay(seconds) {
   return Math.min(longestDelay, Math.max(0, seconds));
 }
 
-// Makes one silent copy of the video, and keeps track of the frames it shows
-function makeCopy(frame) {
+// Makes one silent copy, and keeps track of the frames it shows.
+// It loads nothing until makePlayer gives it the video's address.
+function makeCopy() {
   const video = document.createElement("video");
   video.muted = true;
   video.preload = "auto";
   video.setAttribute("playsinline", "");
   video.setAttribute("aria-hidden", "true");
-  video.src = frame.dataset.video;
 
   const copy = {
     video: video,
@@ -94,8 +97,9 @@ function moveCopy(copy, time) {
 // play, pause and remove. It calls giveUp(true) if the browser refuses to play,
 // and giveUp(false) if the video fails.
 function makePlayer(frame, giveUp) {
-  const first = makeCopy(frame);
-  const second = makeCopy(frame);
+  const first = makeCopy();
+  const second = makeCopy();
+  first.video.src = frame.dataset.video; // The second copy gets it later, see below
   let current = first; // The copy the visitor sees
   let next = second;
 
@@ -182,11 +186,14 @@ function makePlayer(frame, giveUp) {
       ? ahead >= 0 && ahead <= closeEnoughHeld
       : Math.abs(ahead) <= closeEnough;
     const almostThere = holding && ahead < 0 && ahead >= -closeEnough;
+    const heldTooLong = holding && performance.now() - holdStart >= longestHold * 1000;
+    // Below 3, it hasn't loaded enough to play. After a move that is normal for a moment.
+    const notLoaded = holding && !moved && next.video.readyState < 3;
 
     if (showing && matches) {
       learnDelay(ahead, holding);
       switchCopies();
-    } else if (holding && performance.now() - holdStart >= longestHold * 1000) {
+    } else if (heldTooLong || notLoaded) {
       // The next copy's turn is over. The current one goes back to the point
       // that looks like its last frame, and plays on.
       restNext();
@@ -234,6 +241,13 @@ function makePlayer(frame, giveUp) {
   first.video.addEventListener("playing", function () {
     first.video.classList.add("started");
   });
+
+  // Only now does the second copy load, so the two don't compete for the connection
+  first.video.addEventListener("playing", function () {
+    if (!removed) {
+      second.video.src = frame.dataset.video;
+    }
+  }, { once: true });
 
   [first, second].forEach(function (copy) {
     copy.video.addEventListener("error", function () {
@@ -294,7 +308,7 @@ function makePlayer(frame, giveUp) {
   };
 }
 
-// Decides what one card, or the circle on Home, shows: the still picture, the video or the moving picture
+// Decides what one card or round picture shows: the still picture, the video or the moving picture
 function setUpCover(frame) {
   const picture = frame.querySelector("img");
   const stillPicture = picture.getAttribute("src");
@@ -312,10 +326,12 @@ function setUpCover(frame) {
 
   // Loads the moving picture, then swaps it in for the still one.
   // Both start on the same view, so the switch can't be seen.
+  // Phones get the small file, if there is one, because it loads sooner.
   function showMovingPicture() {
     const image = new Image();
+    const phone = window.matchMedia("(max-width: 600px)").matches;
     movingPicture = image;
-    image.src = frame.dataset.movingPicture;
+    image.src = (phone && frame.dataset.movingPictureSmall) || frame.dataset.movingPicture;
     image.decode().then(function () {
       // Reduced motion may have been turned on while it loaded
       if (movingPicture === image) {
@@ -368,7 +384,8 @@ function setUpCover(frame) {
   reducedMotion.addEventListener("change", update);
 }
 
-// Waits until the cards, or the circle on Home, exist
+// Waits until the cards and round pictures exist. The second side of Home's circle has no
+// data-video yet, so effects.js calls setUpCover for it later.
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-video]").forEach(setUpCover);
 });

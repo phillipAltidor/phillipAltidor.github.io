@@ -1,0 +1,293 @@
+/* Three effects: water that fills the links, circles that lean toward the
+   mouse, and a circle that flips when it's clicked. Load this after style.css, together with effects.js. */
+
+/* ---------- Water ----------
+   effects.js puts a .water layer in each link, with a copy of its words or icon
+   in the filled color. The water rises and drifts sideways. The copy inside moves
+   the opposite way by the same amount, so it never seems to move. */
+.has-water {
+  --water: #11284A;
+  --on-water: #FFFFFF;
+  --wave-width: 90px;
+  --wave-height: 8px;
+  --rise-time: 1.1s;
+  --drift-time: 2.6s;
+  position: relative;
+}
+
+/* A card is much bigger, so its waves are too, and they take longer */
+.about-box.has-water {
+  --wave-width: 220px;
+  --wave-height: 16px;
+  --rise-time: 1.5s;
+  --drift-time: 5s;
+}
+
+.button-solid.has-water {
+  --water: #FFFFFF;
+  --on-water: #11284A;
+}
+
+.water,
+.water span {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hidden once it has drained, so nothing keeps moving out of sight */
+.water {
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--on-water);
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s var(--rise-time);
+}
+
+.water .water-rise,
+.water .water-hold {
+  transition: transform var(--rise-time) cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.water .water-rise {
+  transform: translateY(calc(100% + var(--wave-height)));
+}
+
+.water .water-hold {
+  transform: translateY(calc(-100% - var(--wave-height)));
+}
+
+/* The mask has two layers: a strip of waves on top, and solid water below it */
+.water .water-wave {
+  --wave:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 16' preserveAspectRatio='none'%3E%3Cpath d='M0 4C16 0 29 0 45 4S74 8 90 4V16H0Z'/%3E%3C/svg%3E") 0 0 / var(--wave-width) calc(var(--wave-height) * 2) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--wave-height) * 1.5) / 100% 100% no-repeat;
+  inset: calc(var(--wave-height) * -1) 0 0 calc(var(--wave-width) * -1);
+  background-color: var(--water);
+  -webkit-mask: var(--wave);
+  mask: var(--wave);
+  animation: water-drift var(--drift-time) linear infinite;
+}
+
+/* Cancels the wave's own position and drift */
+.water .water-still {
+  inset: var(--wave-height) 0 0 var(--wave-width);
+  animation: water-drift-back var(--drift-time) linear infinite;
+}
+
+.water .water-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@keyframes water-drift {
+  to { transform: translateX(var(--wave-width)); }
+}
+
+@keyframes water-drift-back {
+  to { transform: translateX(calc(var(--wave-width) * -1)); }
+}
+
+.has-water:hover > .water,
+.has-water:focus-visible > .water {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.has-water:hover .water-rise,
+.has-water:hover .water-hold,
+.has-water:focus-visible .water-rise,
+.has-water:focus-visible .water-hold {
+  transform: none;
+}
+
+/* The water replaces style.css's instant color changes */
+.button.has-water:hover {
+  background-color: #FFFFFF;
+  color: #11284A;
+}
+
+.button-solid.has-water:hover {
+  background-color: #11284A;
+  color: #FFFFFF;
+}
+
+.icons .has-water:hover {
+  color: #11284A;
+}
+
+.icons .has-water:hover::before {
+  content: none;
+}
+
+/* About page cards. Only the ones that are links get the water */
+a.about-box {
+  display: block;
+  text-decoration: none;
+  transition: border-color 0.6s;
+}
+
+a.about-box:hover,
+a.about-box:focus-visible {
+  border-color: #11284A;
+}
+
+a.about-box > .water {
+  border-radius: 31px; /* The card's 32px corners, inside its 1px border */
+}
+
+a.about-box .water-copy {
+  display: block;
+  padding: 24px;
+}
+
+/* The name and "Back to projects" get a pill like the menu links. The margin keeps
+   them on the content edge. The sides are smaller on a phone, so the keyboard
+   outline stays on the screen. */
+header .site-name,
+.back-link {
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: 999px;
+}
+
+/* Lines the copy up with the logo and the name */
+header .site-name .water-copy {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+/* Keeps the link's underline on the copy */
+.back-link .water-copy {
+  text-decoration: underline;
+}
+
+@media (min-width: 601px) {
+  header .site-name,
+  .back-link {
+    margin: 0 -14px;
+    padding: 0 14px;
+  }
+
+  header .site-name .water-copy {
+    padding: 0 14px;
+  }
+}
+
+/* Contact links are pills too, inside their card */
+.contact-box a {
+  margin: 0 -14px 0 -6px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+}
+
+.contact-box .water-copy {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 14px 0 6px;
+}
+
+/* The round icons: the circle has the words' color, the symbol has the color behind them */
+.contact-box svg {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.icon-symbol {
+  fill: #FFFFFF;
+}
+
+.water .icon-symbol {
+  fill: var(--water);
+}
+
+/* Lines the menu's copy up with the word, also in the phone-size list */
+nav .water .water-copy {
+  justify-content: flex-start;
+  padding: 0 var(--side); /* Set in style.css */
+}
+
+/* ---------- Lean ----------
+   .lean stays still. effects.js leans what is directly inside it, a little each frame,
+   so there must be no transition here. */
+.lean {
+  flex-shrink: 0;
+  perspective: 900px;
+}
+
+.lean > :first-child {
+  will-change: transform;
+}
+
+/* ---------- Flip ----------
+   A button with a coin in it: .coin leans, .coin-turn flips, and the two
+   .photo circles are its sides. */
+.flip {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.coin,
+.coin-turn {
+  display: block;
+  transform-style: preserve-3d;
+}
+
+/* Both sides lie in the same place */
+.coin-turn {
+  display: grid;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+/* Home opens on the back each time. effects.js adds this class and does the flip */
+.back-first .coin-turn {
+  transform: rotateY(180deg);
+}
+
+/* Each side can only be seen from its own front */
+.coin .photo {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.coin .coin-back {
+  transform: rotateY(180deg);
+}
+
+/* Reduced motion: the color still changes, at once, and nothing moves.
+   The coin swaps sides without turning */
+@media (prefers-reduced-motion: reduce) {
+  .coin-turn,
+  a.about-box,
+  .water,
+  .water .water-rise,
+  .water .water-hold {
+    transition: none;
+  }
+
+  .water .water-wave,
+  .water .water-still {
+    animation: none;
+  }
+}
+
+/* High-contrast mode: the symbol takes the page's own background color, so it stays visible */
+@media (forced-colors: active) {
+  .icon-symbol,
+  .water .icon-symbol {
+    fill: Canvas;
+  }
+}

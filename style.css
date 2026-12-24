@@ -1,7 +1,8 @@
 /* Shared styles for every page.
-   The main rules are for phones. The four blocks at the end change them
-   for wider windows: 601px and up, 768px and up (Contact only), laptops
-   at 1201px and up, then large screens at 1700px and up. */
+   The main rules are for phones. The five blocks at the end change them
+   for wider windows: 360px and up (the name and logo only), 601px and up,
+   768px and up (Contact only), laptops at 1201px and up, then large
+   screens at 1700px and up. */
 
 /* Poppins, loaded from our own fonts folder */
 @font-face {
@@ -81,7 +82,7 @@ main {
   padding: 0 16px;
 }
 
-/* Header: name on the left, menu on the right.
+/* Header: logo and name on the left, menu on the right.
    The open menu list is placed from the header's edges. */
 header {
   position: relative;
@@ -103,8 +104,19 @@ header a {
   text-decoration: none;
 }
 
+/* The name's link: a round logo, then the name. The logo's size is in pixels,
+   so larger text doesn't push the menu away. */
 header .site-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 24px;
+}
+
+.site-logo {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
 }
 
 /* The space on each side of a menu link's word, inside its bubble */
@@ -121,12 +133,11 @@ nav ul {
   list-style: none;
 }
 
-/* Each menu link is a bubble. It hides the water that waits below it. */
+/* Each menu link is a bubble */
 nav a {
   position: relative;
   padding: 0 var(--side);
   border-radius: 999px;
-  overflow: hidden;
 }
 
 /* The current page has a thin outline */
@@ -139,92 +150,13 @@ nav a:focus-visible {
   z-index: 1;
 }
 
-/* The water. menu.js adds these spans to each menu link:
-   water-up > water-wave > water-still-x > water-still-y
-   They stay hidden on touch screens, so no fill is left after a tap. */
-nav a span {
-  display: none;
-}
-
+/* Without JavaScript there is no water, so the bubble fills at once.
+   With it, effects.css and effects.js add the water. */
 @media (hover: hover) {
-  /* Without JavaScript there is no water, so the bubble fills at once */
   html:not(.js) nav a:hover,
   html:not(.js) nav a:focus-visible {
     background-color: #11284A;
     color: #FFFFFF;
-  }
-
-  nav a span {
-    position: absolute;
-    display: block;
-  }
-
-  /* The water moves up and sideways. The white word inside moves the
-     opposite way, so it stays still. */
-  .water-up,
-  .water-still-y {
-    inset: 0;
-    transition: transform 1.1s cubic-bezier(.45, .05, .25, 1);
-  }
-
-  .water-up {
-    transform: translateY(calc(100% + 8px));
-  }
-
-  .water-still-y {
-    padding: 0 var(--side);
-    transform: translateY(calc(-100% - 8px));
-    color: #FFFFFF;
-    white-space: nowrap;
-  }
-
-  nav a:hover .water-up,
-  nav a:hover .water-still-y,
-  nav a:focus-visible .water-up,
-  nav a:focus-visible .water-still-y {
-    transform: none;
-  }
-
-  /* The mask is a picture of one wave, 90px wide, repeated sideways.
-     Only its top edge is wavy. It is taller than any link needs. */
-  .water-wave {
-    inset: -8px 0 -18px -90px;
-    background-color: #11284A;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='200'%3E%3Cpath d='M0 4C16 0 29 0 45 4S74 8 90 4V200H0Z'/%3E%3C/svg%3E") 0 0/90px 200px repeat-x;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='200'%3E%3Cpath d='M0 4C16 0 29 0 45 4S74 8 90 4V200H0Z'/%3E%3C/svg%3E") 0 0/90px 200px repeat-x;
-    animation: water-side 2.6s linear infinite;
-  }
-
-  /* These distances undo the ones on .water-wave */
-  .water-still-x {
-    inset: 8px 0 18px 90px;
-    animation: water-back 2.6s linear infinite;
-  }
-}
-
-/* Moving exactly one wave makes the repeat invisible */
-@keyframes water-side {
-  to {
-    transform: translateX(90px);
-  }
-}
-
-@keyframes water-back {
-  to {
-    transform: translateX(-90px);
-  }
-}
-
-/* Reduced motion: the bubble fills at once, with no wave */
-@media (prefers-reduced-motion: reduce) {
-  .water-up,
-  .water-still-y {
-    transition: none;
-  }
-
-  .water-wave,
-  .water-still-x {
-    animation: none;
   }
 }
 
@@ -232,7 +164,7 @@ nav a span {
    word instead. The second rule is for the copy that shows on hover and focus. */
 @media (forced-colors: active) {
   nav a[aria-current="page"],
-  nav a[aria-current="page"] .water-still-y {
+  nav a[aria-current="page"] .water-copy {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
@@ -310,9 +242,10 @@ main {
   text-align: center;
 }
 
-/* Navy circle. On Home it holds the animated profile picture, or later a real
-   photo, and is used with .project-video. On About it holds the text "PA".
-   Keep that text no larger than the h1, so the title stands out. */
+/* Navy circle, used with .project-video. Home has two in the same place, the two
+   animated sides of the circle that flips, and one may later hold a real photo.
+   About's holds the animated laptop. The text color is for a photo's alt text,
+   which shows if the photo can't load. */
 .photo {
   display: flex;
   flex-shrink: 0;
@@ -323,8 +256,6 @@ main {
   border-radius: 50%;
   background-color: #11284A;
   color: #FFFFFF;
-  font-size: 32px;
-  font-weight: 700;
 }
 
 h1 {
@@ -379,6 +310,7 @@ h1 {
 }
 
 /* Pointing at a button swaps its colors. The outline stays navy.
+   With a mouse and JavaScript, effects.css shows the water instead.
    Keep the solid button's rule second, so it wins for "View projects". */
 .button:hover {
   background-color: #11284A;
@@ -416,6 +348,7 @@ h1 {
 }
 
 /* Pointing at an icon turns it white and draws a navy circle behind it.
+   With a mouse and JavaScript, effects.css shows the water instead.
    The circle is a separate layer, so the link stays a full 48px square.
    Rounding the link itself would make the corners flicker. */
 .icons a:hover {
@@ -627,7 +560,7 @@ h1 {
 }
 
 /* Video frame, used with .project-picture on the project cards and with .photo
-   on Home. Those classes set its size and corners. The still picture
+   on Home and About. Those classes set its size and corners. The still picture
    and the video are placed from its edges. */
 .project-video {
   position: relative;
@@ -782,12 +715,20 @@ h1 {
   gap: 8px;
   min-height: 44px;
   text-decoration: none;
-  text-underline-offset: 6px;
 }
 
-.contact-box a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 4px;
+/* With very large text on a phone, the logo gets smaller so the name stays on
+   one line. Below 360px that text is too wide for one line even without a logo. */
+@media (min-width: 360px) {
+  header .site-name {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .site-logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
 }
 
 /* Wider than a phone: more space, larger text and About's boxes two in a row */
@@ -801,13 +742,14 @@ h1 {
     font-size: 32px;
   }
 
+  .site-logo {
+    width: 36px;
+    height: 36px;
+  }
+
   /* Matches the side padding above */
   .menu-button[aria-expanded="true"] + nav {
     right: 32px;
-  }
-
-  .photo {
-    font-size: 36px;
   }
 
   h1 {
@@ -891,7 +833,6 @@ h1 {
   .photo {
     width: 400px;
     height: 400px;
-    font-size: 48px;
   }
 
   .intro {

@@ -1,10 +1,25 @@
-# My portfolio website, built by seven AI agents
+# Phillip Altidor: portfolio website
 
-I'm Phillip Altidor. I set up a team of seven AI agents in Claude Code, and it built, tested and published [my portfolio website](https://phillipaltidor.github.io). This repository holds the website and the agents' instructions.
+This is the code for [phillipaltidor.github.io](https://phillipaltidor.github.io). I'm an analyst focused on business systems, SQL and reporting, and I'm looking for business analyst, application support and implementation roles.
 
-One AI doing everything can miss its own mistakes. So each agent has one job and only the tools it needs. I approve the plan and the final result.
+## Start here
 
-## How a job runs
+| Page | What you'll find |
+|---|---|
+| [Projects](https://phillipaltidor.github.io/projects.html) | My project work, with Northbridge first |
+| [Northbridge case study](https://phillipaltidor.github.io/northbridge.html) | How I turned a university's policies into 20+ automated rules |
+| [Experience](https://phillipaltidor.github.io/experience.html) | Billing work, education and certificate |
+| [Resume](https://phillipaltidor.github.io/Phillip_Altidor_Website_Resume.pdf) | One page, PDF |
+
+The site is plain HTML, CSS and JavaScript, hosted on GitHub Pages.
+
+## How I built it
+
+I ran the website like a small software project. I described what I needed, approved a written plan before any building started, and had the result tested and reviewed against that plan before I accepted it.
+
+The building, testing and reviewing were done by seven AI agents I set up in Claude Code. One AI doing everything can miss its own mistakes, so each agent has one job and only the tools it needs. The decisions stayed with me.
+
+### How a job runs
 
 I start a job with one command, [`/factory`](ai-agent-team/skills/factory/SKILL.md). The navy boxes are my steps.
 
@@ -39,7 +54,7 @@ flowchart TD
 - If a reviewer says the plan causes a problem, I decide whether to change it.
 - The publisher isn't part of the build. Until I tell it to publish, it only runs checks and shows me what would go out.
 
-## The team
+### The team
 
 | Agent | Job | Tools | Limits |
 |---|---|---|---|
@@ -53,19 +68,12 @@ flowchart TD
 
 Each agent's file sets its tools. The limits are written instructions.
 
-## The principles I followed
+### What the process caught
 
-**1. Agree on the plan before building.** The Contact page plan listed the exact words, sizes and checks. It said building would start only [after I approved it](ai-agent-team/examples/reports/contact-page.md?plain=1#L211).
-
-**2. Give each agent only the tools it needs.** The builder has no browser and can't run commands. It reported the Contact page as ["built, not verified"](ai-agent-team/examples/reports/contact-page.md?plain=1#L217) and left the checking to the tester.
-
-**3. Let someone else check the work.** My project case studies passed the tester. Then the design reviewer saw that they [started at different heights](ai-agent-team/examples/reports/projects-page.md?plain=1#L1068-L1079). The builder fixed it, and the tester [confirmed that all three matched](ai-agent-team/examples/reports/projects-page.md?plain=1#L1176).
-
-**4. Ask for evidence.** The design reviewer saw no visible problem on the first Contact page, but still [asked for changes](ai-agent-team/examples/reports/contact-page.md?plain=1#L387-L401) because screenshots were missing. The tester [added 11](ai-agent-team/examples/reports/contact-page.md?plain=1#L423), and then the page [passed](ai-agent-team/examples/reports/contact-page.md?plain=1#L456-L458).
-
-**5. Keep the decisions with me.** The design reviewer found that my plan put a large picture [ahead of the Northbridge story](ai-agent-team/examples/reports/projects-page.md?plain=1#L1318-L1323). It said the plan had to change, and I chose to [move the picture below the text](ai-agent-team/examples/specs/projects_page.md?plain=1#L3).
-
-**6. Keep private details private.** The security reviewer warned that my reports showed my computer's username, and said to [replace those paths](ai-agent-team/examples/reports/contact-page.md?plain=1#L989) before making the reports public. That is done in the copies here.
+- **A gap in the plan.** The design reviewer found that my plan put a large picture [ahead of the Northbridge story](ai-agent-team/examples/reports/projects-page.md?plain=1#L1318-L1323). I chose to [move the picture below the text](ai-agent-team/examples/specs/projects_page.md?plain=1#L3).
+- **A problem that testing missed.** The case studies passed the tester, then the design reviewer saw that they [started at different heights](ai-agent-team/examples/reports/projects-page.md?plain=1#L1068-L1079). After the fix, the tester [confirmed that all three matched](ai-agent-team/examples/reports/projects-page.md?plain=1#L1176).
+- **Missing evidence.** The first Contact page looked fine, but the design reviewer [asked for changes](ai-agent-team/examples/reports/contact-page.md?plain=1#L387-L401) because there were no screenshots to prove it. It [passed](ai-agent-team/examples/reports/contact-page.md?plain=1#L456-L458) after the tester added them.
+- **A private detail.** The security reviewer warned that my reports showed my computer's username, and said to [replace those paths](ai-agent-team/examples/reports/contact-page.md?plain=1#L989) before making them public. That is done in the copies here.
 
 ## Look inside
 

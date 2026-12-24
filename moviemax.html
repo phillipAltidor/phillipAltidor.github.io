@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieMax | Phillip Altidor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js"></script>
+</head>
+<body>
+
+  <header>
+    <a class="site-name" href="index.html">Phillip Altidor</a>
+    <button type="button" class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="30" height="24" viewBox="0 0 30 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h30M0 12h30M0 23h30"/></svg>
+    </button>
+    <nav id="menu">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="Phillip_Altidor_Website_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="about-page case-study">
+      <a class="back-link" href="projects.html">Back to projects</a>
+      <h1>MovieMax</h1>
+      <p>Research project, advised by my professor. I built the database, the AI search, the result ranking and the SQL safety rules.</p>
+      <h2>Problem</h2>
+      <p>People often remember the story, not the title.</p>
+      <h2>What I built</h2>
+      <p>The app lets people search in plain English, with OpenAI embeddings and pgvector.</p>
+      <h2>Result</h2>
+      <p>It finds movies from a description, and SQL written by the AI can only read one approved table.</p>
+      <p class="case-tools">Tools: Python, Flask, PostgreSQL, pgvector, OpenAI API</p>
+    </div>
+  </main>
+
+</body>
+</html>

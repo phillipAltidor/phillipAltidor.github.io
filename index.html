@@ -32,28 +32,19 @@
   <main>
     <!-- One centered group: animated profile picture, name, headline, buttons and icons -->
     <div class="intro">
-      <!-- A coin with two sides. Each time the page opens, it shows the second side, then flips
-           once to the first. After that it flips when it's clicked. effects.js does all of this.
-           To use a real photo, replace the first inner span with:
-           <span class="photo project-video"><img src="images/FILE.jpg" width="800" height="800" alt=""></span>
-           Use a square photo, and change the button's aria-label to "Phillip Altidor, flip the picture". -->
-      <button type="button" class="lean flip" aria-label="Flip the PA picture" disabled>
-        <span class="coin">
-          <span class="coin-turn">
-            <span class="photo project-video" data-video="images/look-1-rings.mp4" data-moving-picture="images/look-1-rings.webp" data-moving-picture-small="images/look-1-rings-small.webp">
-              <img src="images/look-1-rings-still.webp" width="800" height="800" alt="">
-            </span>
-            <span class="photo project-video coin-back" data-later-video="images/look-2-pins.mp4" data-moving-picture="images/look-2-pins.webp" data-moving-picture-small="images/look-2-pins-small.webp">
-              <img src="images/look-2-pins-still.webp" width="800" height="800" alt="">
-            </span>
-          </span>
-        </span>
-      </button>
+      <!-- To use a real photo, replace the inner div with:
+           <div class="photo project-video"><img src="images/FILE.jpg" width="800" height="800" alt="Phillip Altidor"></div>
+           Use a square photo. -->
+      <div class="lean">
+        <div class="photo project-video" aria-hidden="true" data-video="images/look-1-rings.mp4" data-moving-picture="images/look-1-rings.webp" data-moving-picture-small="images/look-1-rings-small.webp">
+          <img src="images/look-1-rings-still.webp" width="800" height="800" alt="">
+        </div>
+      </div>
 
       <div class="intro-text">
         <p class="greeting">Hello, I'm</p>
         <h1>Phillip Altidor</h1>
-        <p class="headline">Full-Stack &amp; AI Developer</p>
+        <p class="headline">Business Systems Analyst</p>
 
         <div class="buttons">
           <a class="button" href="Phillip_Altidor_Website_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume</a>

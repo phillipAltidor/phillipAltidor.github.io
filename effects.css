@@ -1,5 +1,5 @@
-/* Three effects: water that fills the links, circles that lean toward the
-   mouse, and a circle that flips when it's clicked. Load this after style.css, together with effects.js. */
+/* Two effects: water that fills the links, and circles that lean toward the
+   mouse. Load this after style.css, together with effects.js. */
 
 /* ---------- Water ----------
    effects.js puts a .water layer in each link, with a copy of its words or icon
@@ -222,55 +222,8 @@ nav .water .water-copy {
   will-change: transform;
 }
 
-/* ---------- Flip ----------
-   A button with a coin in it: .coin leans, .coin-turn flips, and the two
-   .photo circles are its sides. */
-.flip {
-  position: relative;
-  display: block;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.coin,
-.coin-turn {
-  display: block;
-  transform-style: preserve-3d;
-}
-
-/* Both sides lie in the same place */
-.coin-turn {
-  display: grid;
-  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.3, 1);
-}
-
-/* Home opens on the back each time. effects.js adds this class and does the flip */
-.back-first .coin-turn {
-  transform: rotateY(180deg);
-}
-
-/* Each side can only be seen from its own front */
-.coin .photo {
-  grid-area: 1 / 1;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.coin .coin-back {
-  transform: rotateY(180deg);
-}
-
-/* Reduced motion: the color still changes, at once, and nothing moves.
-   The coin swaps sides without turning */
+/* Reduced motion: the color still changes, at once, and nothing moves */
 @media (prefers-reduced-motion: reduce) {
-  .coin-turn,
   a.about-box,
   .water,
   .water .water-rise,

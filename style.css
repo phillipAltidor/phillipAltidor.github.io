@@ -2,7 +2,8 @@
    The main rules are for phones. The five blocks at the end change them
    for wider windows: 360px and up (the name and logo only), 601px and up,
    768px and up (Contact only), laptops at 1201px and up, then large
-   screens at 1700px and up. */
+   screens at 1700px and up. One small block for phones, up to 600px, is next
+   to the case study table it changes. */
 
 /* Poppins, loaded from our own fonts folder */
 @font-face {
@@ -242,10 +243,9 @@ main {
   text-align: center;
 }
 
-/* Navy circle, used with .project-video. Home has two in the same place, the two
-   animated sides of the circle that flips, and one may later hold a real photo.
-   About's holds the animated laptop. The text color is for a photo's alt text,
-   which shows if the photo can't load. */
+/* Navy circle, used with .project-video. Home's holds the animated rings, and
+   may later hold a real photo. About's holds the animated laptop. The text color
+   is for a photo's alt text, which shows if the photo can't load. */
 .photo {
   display: flex;
   flex-shrink: 0;
@@ -547,16 +547,16 @@ h1 {
 
 /* Picture backgrounds, one for each cover. Each matches the edges of its cover,
    so no wrong color shows there or while it loads. */
-.picture-dark {
-  background-color: #15171E;
+.picture-blue {
+  background-color: #EEF3FA;
 }
 
-.picture-red {
-  background-color: #210D0F;
+.picture-green {
+  background-color: #E7F1EB;
 }
 
-.picture-brown {
-  background-color: #2C1C13;
+.picture-purple {
+  background-color: #1D1842;
 }
 
 /* Video frame, used with .project-picture on the project cards and with .photo
@@ -662,9 +662,92 @@ h1 {
   text-wrap: pretty;
 }
 
+/* Space between the parts of a section */
+.case-study p + p,
+.case-study ul + p,
+.case-study table + p {
+  margin-top: 12px;
+}
+
+.case-study ul {
+  margin: 12px 0 0;
+  padding: 0 0 0 20px;
+}
+
+.case-study li + li {
+  margin-top: 8px;
+}
+
+/* The table of business rules */
+.rules-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rules-table th,
+.rules-table td {
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid #C4C9D2;
+  vertical-align: top;
+}
+
+.rules-table th {
+  font-weight: 600;
+}
+
+/* On a phone, three columns are too narrow to read. Each row becomes a small
+   block: the policy, then each answer below its label. The heading row is hidden
+   from view, but screen readers still get it. */
+@media (max-width: 600px) {
+  .rules-table,
+  .rules-table tbody,
+  .rules-table tr,
+  .rules-table th,
+  .rules-table td {
+    display: block;
+  }
+
+  .rules-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rules-table tbody tr {
+    padding: 12px 0;
+    border-bottom: 1px solid #C4C9D2;
+  }
+
+  .rules-table th,
+  .rules-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .rules-table td {
+    margin-top: 8px;
+  }
+
+  .rules-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
 .case-study .case-tools {
   margin-top: 24px;
   font-size: 14px;
+}
+
+.case-study .case-tools + .case-tools {
+  margin-top: 8px;
 }
 
 /* Northbridge's picture and the hint below it are one link to the full-size picture */
@@ -776,6 +859,11 @@ h1 {
     font-size: 28px;
   }
 
+  /* The main job's points fill their card, without one word alone on the last line */
+  .main-job li {
+    text-wrap: pretty;
+  }
+
   .case-study h1 {
     font-size: 36px;
   }
@@ -858,14 +946,21 @@ h1 {
 
   /* Projects and Experience: less space around the title,
      so each page fits a laptop screen */
-  .projects-page,
   .experience-page {
     padding: 32px 0;
   }
 
-  .projects-page .about-title,
   .experience-page .about-title {
     margin-bottom: 24px;
+  }
+
+  /* Projects needs a little less, because Northbridge's short line takes two lines */
+  .projects-page {
+    padding: 24px 0;
+  }
+
+  .projects-page .about-title {
+    margin-bottom: 16px;
   }
 
   /* Experience: as wide as the page content, with the main job on the left
@@ -905,5 +1000,10 @@ h1 {
 
   .about-story {
     font-size: 20px;
+  }
+
+  /* Large screens have room for more space under the Projects title */
+  .projects-page .about-title {
+    margin-bottom: 32px;
   }
 }

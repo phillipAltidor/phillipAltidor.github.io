@@ -32,14 +32,87 @@
     <div class="about-page case-study">
       <a class="back-link" href="projects.html">Back to projects</a>
       <h1>Northbridge: <span class="one-line">Full-Stack</span> University System</h1>
-      <p>I led development on a <span class="one-line">three-person</span> capstone.</p>
-      <h2>Problem</h2>
-      <p>Registration has many rules, and two students can try to take the last seat at the same time.</p>
-      <h2>What I built</h2>
-      <p>The system has four portals, <span class="one-line">20+ registration rules</span> and row locks that prevent overbooking.</p>
+      <p>I led development on a <span class="one-line">three-person</span> capstone. This is how I turned a university’s published policies into a system that checks them automatically.</p>
+      <p><strong>At a glance:</strong> <span class="one-line">77 use cases&nbsp;·</span> <span class="one-line">4 user groups&nbsp;·</span> <span class="one-line">20+ business rules&nbsp;·</span> <span class="one-line">100-table database</span></p>
+
+      <h2>The problem</h2>
+      <p>Registering for a class looks simple, but each request has to follow many policies. A student might have a hold, miss a prerequisite or pick two classes at the same time. If the system misses one, staff have to find and fix it by hand.</p>
+
+      <h2>Who uses it</h2>
+      <ul>
+        <li><strong>Students</strong> register, drop classes and track their degree.</li>
+        <li><strong>Faculty</strong> take attendance and enter grades.</li>
+        <li><strong>Administrators</strong> manage users, courses, rooms and the schedule.</li>
+        <li><strong>Statistics staff</strong> read reports without changing student records.</li>
+      </ul>
+
+      <h2>Requirements and gap analysis</h2>
+      <p>The team wrote 77 use cases covering what each user can and can’t do. The academic rules came from a real university’s published catalog and advising guides.</p>
+      <p>Those sources had gaps, so I logged them instead of guessing:</p>
+      <ul>
+        <li><strong>469 courses</strong> had prerequisite wording that was missing or unclear, so they were flagged for review.</li>
+        <li>One heading asked for two courses but listed three. I compared it with the advising guide, made a decision and recorded the evidence and the date.</li>
+      </ul>
+
+      <h2>Business rules</h2>
+      <!-- On a phone, style.css stacks each row. The roles keep it a table for screen
+           readers there, and data-label repeats the column's heading. -->
+      <table class="rules-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Policy</th>
+            <th scope="col" role="columnheader">What the system checks</th>
+            <th scope="col" role="columnheader">What the student sees</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader">Holds</th>
+            <td role="cell" data-label="What the system checks">Any hold on the account</td>
+            <td role="cell" data-label="What the student sees">“A hold on your account prevents registration.”</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Credit limit</th>
+            <td role="cell" data-label="What the system checks">Current credits plus the new class</td>
+            <td role="cell" data-label="What the student sees">“This would exceed your <span class="one-line">16-credit</span> semester limit.”</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Time conflicts</th>
+            <td role="cell" data-label="What the system checks">Meeting times against every registered class</td>
+            <td role="cell" data-label="What the student sees">“This section conflicts with another registered class.”</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Seats</th>
+            <td role="cell" data-label="What the system checks">Open seats, checked again before saving</td>
+            <td role="cell" data-label="What the student sees">“No seats are currently available.”</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Students see every reason at once, not only the first, so they can fix everything in one go.</p>
+
+      <h2>Checking the data</h2>
+      <p>I wrote SQL checks that look for records that don’t agree with each other:</p>
+      <ul>
+        <li>Records that point to something that doesn’t exist, and duplicates</li>
+        <li>Grades that don’t match between enrollment and student history</li>
+        <li>Classes with more students than seats, or a seat count that doesn’t match the roster</li>
+      </ul>
+      <p>The checks only report problems. They never change the data, so a person decides on the fix.</p>
+
+      <h2>Moving data safely</h2>
+      <p>Course IDs had to change from plain numbers to codes with a department prefix. I mapped every old ID to a new one, checked for duplicates and saved a full backup. Then I compared every table before and after, to prove that only the IDs had changed.</p>
+
+      <h2>Reporting and privacy</h2>
+      <p>Statistics staff see enrollment and grade breakdowns by course and department. A small group could reveal one student’s grade, so any breakdown with a group under five students is hidden. The department total is hidden too when it could give the number away.</p>
+
+      <h2>What-if analysis</h2>
+      <p>Students can preview how a new major or minor would change their degree progress before they commit. The preview uses the same rules as the real degree audit and saves nothing.</p>
+
       <h2>Result</h2>
-      <p>Covers 77 use cases. Deployed to AWS with HTTPS.</p>
-      <p class="case-tools">Tools: PHP, MySQL, Python, JavaScript, AWS&nbsp;EC2, nginx</p>
+      <p>The system is live on AWS with HTTPS and runs on data for 2,500 fictional students. I tested the whole system by hand, including the registration rules, and wrote automated tests for attendance scheduling with 44 passing checks. Next, I’d automate the registration tests and have real students and staff try it.</p>
+
+      <p class="case-tools"><strong>Skills used:</strong> requirements analysis, gap analysis, business rules, data modeling, data validation, data migration, reporting, data privacy, SQL, testing</p>
+      <p class="case-tools"><strong>Tools:</strong> MySQL, PHP, Python, JavaScript, AWS&nbsp;EC2, nginx</p>
       <a class="picture-link" href="northbridge-student-portal.png" target="_blank" rel="noopener" aria-label="Open full size: Northbridge student portal home page (opens in a new tab)">
         <img class="case-picture" src="northbridge-student-portal.png" width="1903" height="765" alt="Northbridge student portal home page">
         <span class="picture-hint">Open full size</span>

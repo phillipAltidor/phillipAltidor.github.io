@@ -384,8 +384,7 @@ function setUpCover(frame) {
   reducedMotion.addEventListener("change", update);
 }
 
-// Waits until the cards and round pictures exist. The second side of Home's circle has no
-// data-video yet, so effects.js calls setUpCover for it later.
+// Waits until the cards and round pictures exist
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-video]").forEach(setUpCover);
 });
